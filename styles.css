@@ -96,3 +96,5 @@ table,tbody,tr,td,th{display:block;width:auto!important}thead{position:absolute;
 td[data-l]::before{content:attr(data-l);display:block;color:var(--amber);font-weight:600}
 .top{gap:.2rem 1.15rem}.top .name{flex-basis:100%}.steps li{grid-template-columns:1fr;gap:0}.layers li{grid-template-columns:1fr;gap:.2rem}.shot.hud{padding:1rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.outside{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1rem}
+.outside a{padding:.35rem 0}
