@@ -41,6 +41,9 @@ const AR = document.documentElement.lang === "ar";
 const form = document.querySelector("#brief");
 if (form) {
   const done = document.querySelector("#done"), acts = document.querySelector("#acts"), status = document.querySelector("#status");
+  // Each answer lights its star in the sky behind the form.
+  const light = (el, on) => el.closest("[data-star]")?.classList.toggle("lit", on);
+  for (const type of ["input", "change"]) form.addEventListener(type, (e) => light(e.target, !!e.target.value.trim()));
   form.addEventListener("submit", (e) => {
     e.preventDefault(); let first;
     for (const el of form.querySelectorAll("[required]")) {
@@ -54,7 +57,9 @@ if (form) {
     const to = form.dataset.to, mail = document.querySelector("#mail");
     mail.hidden = !to;
     if (to) mail.href = `mailto:${to}?subject=${encodeURIComponent("Project: " + f.get("type"))}&body=${encodeURIComponent(text)}`;
-    status.textContent = to ? AR ? "رسالتك جاهزة. افتحها في تطبيق البريد لإرسالها." : "Your message is ready. Open it in your email app to send it." : AR ? "رسالتك جاهزة. انسخها وأرسلها لي على المنصة التي وجدتني عليها." : "Your message is ready. Copy it and send it to me on the platform where you found me.";
+    status.textContent = to ? AR ? "رسالتك جاهزة. افتحها في تطبيق البريد لإرسالها." : "Your message is ready. Open it in your email app to send it." : AR ? "رسالتك جاهزة. انسخها، ثم أرسلها لي على LinkedIn أو على المنصة التي وجدتني عليها." : "Your message is ready. Copy it, then send it to me on LinkedIn or on the platform where you found me.";
+    for (const el of form.elements) if (el.name) light(el, true);
+    document.dispatchEvent(new Event("message-ready"));
     (to ? mail : document.querySelector("#copy")).focus();
   });
   document.querySelector("#copy").addEventListener("click", async () => {

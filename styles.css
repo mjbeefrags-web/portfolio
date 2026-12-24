@@ -99,7 +99,7 @@ td[data-l]::before{content:attr(data-l);display:block;color:var(--amber);font-we
 .outside{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1rem}
 .outside a{padding:.35rem 0}
 /* the four worlds. Without .live they are four pictures with text. */
-.home .top{position:absolute;inset-inline:0;top:0;z-index:5}
+.home .top,.placed .top{position:absolute;inset-inline:0;top:0;z-index:5}
 .worlds{padding:0;position:relative;background:#0a0714}
 .worlds canvas,.worlds .rail,.play{display:none}
 .worlds article{position:relative;min-height:min(92vh,56rem);display:grid;align-items:end;overflow:hidden;isolation:isolate}
@@ -128,3 +128,51 @@ td[data-l]::before{content:attr(data-l);display:block;color:var(--amber);font-we
 .live .rail{gap:0 1.05rem;font-size:.92rem;padding-bottom:.6rem}.rail a{padding:.35rem 0}}
 @media(max-height:660px){.say{padding-bottom:4.4rem}.say .built{display:none}.say h1,.say h2{font-size:1.6rem}.say h1+p,.say h2+p{margin-top:.6rem}.say p{margin-bottom:.8rem;line-height:1.5}}
 @media(max-height:660px) and (max-width:860px){.say{padding-bottom:6.3rem}.say h1,.say h2{font-size:1.4rem}.say p{font-size:.95rem;line-height:1.45}.say .btn,.live .play{padding:.62rem .8rem;font-size:.92rem}.live .rail{font-size:.86rem;gap:0 .85rem}.rail a{padding:.28rem 0}}
+/* first-screen link, case summary and proof */
+.more{display:inline-block;padding:.9rem 0;margin-inline-start:.4rem;font-weight:600;text-decoration-color:var(--amber)}
+.look{align-items:center}.intro .row{max-width:44rem;align-items:center}
+.brief{padding-block:clamp(2rem,4vw,3rem)}
+.brief dl{margin:0;display:grid;gap:.9rem}.brief dl div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.2rem 1.5rem}
+.brief dt{color:var(--muted)}.brief dd{margin:0;max-width:62ch}
+.text{scroll-margin-top:1rem}
+@media(max-height:660px){.intro .more{display:none}}
+@media(max-width:860px){.brief dl div{grid-template-columns:minmax(0,1fr)}.more{margin-inline-start:0}}
+/* the first screen of a phone has room for two actions; the row of worlds below still leads to the first one */
+@media(max-width:600px){.live .intro .enter{display:none}.intro .more{margin-inline-start:.4rem}}
+/* pages with a world behind them: .window shows it, .sheet is for reading */
+.placed{background:#0b161b}
+.place{position:relative;isolation:isolate}
+.place>canvas{display:none}
+.live .place>canvas{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;opacity:0;transition:opacity .5s}.live.ready .place>canvas{opacity:1}
+.window{position:relative;display:grid;align-items:end;min-height:min(92vh,60rem);padding:0;overflow:hidden;isolation:isolate}
+.window::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(75deg,rgba(6,12,18,.88),rgba(6,12,18,.56) 34%,transparent 62%)}
+.live .window{min-height:100vh;min-height:100svh}
+.live .window.step{min-height:88vh}.window.step{align-items:center}
+.window .say>p:not(.who){font-size:1.14rem}.window .say>.jump{max-width:35rem}
+.window:not(.letter) .say p{text-wrap:pretty}
+.tint-crew{--tint:#c9ef68}.tint-chillstation{--tint:#ffb268}.tint-riftmind{--tint:#5fe3cf}.tint-master-key{--tint:#cdb6ff}.tint-queue{--tint:var(--amber)}
+.live .window .play{color:var(--tint,var(--amber))}
+.jump{display:grid;margin-top:1.8rem}
+.jump a{display:flex;justify-content:space-between;gap:1.5rem;padding:.95rem 0;border-top:1px solid rgba(237,242,240,.28);text-decoration:none;font:600 1.08rem/1.35 var(--display);text-shadow:none}
+.jump a:last-child{border-bottom:1px solid rgba(237,242,240,.28)}.jump a>span:first-child{transition:translate .2s}.jump a:hover>span:first-child{translate:.4rem 0}.jump .price{white-space:nowrap}
+.sheet{position:relative;background:var(--petrol);padding-block:clamp(3rem,7vw,5.5rem)}
+.live .sheet{border-radius:clamp(18px,3vw,34px) clamp(18px,3vw,34px) 0 0}
+.placed .sheet+.window{margin-top:0}.placed .closing{margin-top:0;position:relative}.placed footer{position:relative}
+.sheet>.wrap>:first-child{margin-top:0;padding-top:0}
+.terms{margin-top:clamp(3rem,6vw,4.5rem)}
+.asked{margin-top:clamp(3rem,6vw,4.5rem);max-width:46rem}.asked h3{margin-bottom:.8rem}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:1rem 0;font-weight:600}summary::marker{color:var(--amber)}details p{margin:0 0 1.1rem}
+.letter{align-items:start}.letter .say{padding-top:clamp(7rem,14vh,9.5rem)}.letter .say>*{max-width:35rem}
+.letter form{gap:1.05rem;margin-top:1.6rem}.letter input,.letter select,.letter textarea{background:rgba(20,38,46,.86)}.letter textarea{min-height:7.5rem}
+.letter #done{background:rgba(28,48,56,.94)}
+label.f.lit{color:#ffd9a0}label.f.lit :is(input,select,textarea){border-color:var(--amber)}
+@media(max-width:860px){.window::after{background:linear-gradient(0deg,rgba(6,12,18,.94),rgba(6,12,18,.72) 45%,transparent 74%)}
+.window .say{padding-bottom:3.2rem}.window.step{align-items:end}.live .window.step{min-height:84vh}
+.letter .say{padding-top:52vh;padding-top:52svh}.letter::after{background:linear-gradient(180deg,transparent 22rem,rgba(6,12,18,.82) 34rem)}}
+.placed .window:first-of-type::before,.place>canvas+.window::before{content:"";position:absolute;inset:0 0 auto;height:8.5rem;z-index:-1;pointer-events:none;background:linear-gradient(rgba(6,10,18,.82),transparent)}
+.window .say>.row{max-width:44rem}
+@media(max-width:600px){.window .say>.built{display:none}.window .say>p:not(.who){font-size:1.06rem}}
+/* room for the menu when the words are taller than a small screen */
+.window:not(.letter):not(.step) .say{padding-top:8.5rem}
+@media(max-width:360px){.window:not(.letter):not(.step) .say{padding-top:11.5rem}}
